@@ -180,8 +180,7 @@ let () =
   (* The earliest unknown variable in the source is reported. *)
   for _ = 1 to 20 do
     try
-      ignore (lower "A (B c Zed)
-(Q {m (Y)} R)" 0);
+      ignore (lower "A (B c Zed)\n(Q {m (Y)} R)" 0);
       assert false
     with Lowerer.Error (message, pos) ->
       assert (message = "unknown variable \"B\"");

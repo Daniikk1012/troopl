@@ -60,9 +60,12 @@ let rec to_string = function
       "String \"" ^ String.escaped s ^ "\" at " ^ Position.to_string pos
   | Text (codes, pos) ->
       let text = Buffer.create (Array.length codes) in
-      Array.iter (fun code -> Buffer.add_utf_8_uchar text (Uchar.of_int code)) codes;
-      "Text \"" ^ String.escaped (Buffer.contents text) ^ "\" at "
-      ^ Position.to_string pos
+      Array.iter
+        (fun code -> Buffer.add_utf_8_uchar text (Uchar.of_int code))
+        codes;
+      "Text \""
+      ^ String.escaped (Buffer.contents text)
+      ^ "\" at " ^ Position.to_string pos
   | Environment -> "Environment"
   | Call { value; selector; args; pos } ->
       "Call (" ^ to_string value ^ ") " ^ Selector.name selector
